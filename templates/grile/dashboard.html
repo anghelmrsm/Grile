@@ -1,0 +1,185 @@
+{% extends 'grile/base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Welcome Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="mb-0">Bun venit, <span class="text-olive">{{ user.first_name|default:user.username }}</span></h1>
+            <p class="text-muted mb-0 small">Continuă pregătirea pentru admitere</p>
+        </div>
+        <a href="{% url 'generate_test' %}" class="btn btn-navy">
+            <i class="bi bi-shuffle me-2"></i>Generează Simulare
+        </a>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="dash-stat-card total">
+                <div class="stat-value text-navy">{{ user.total_tests_taken }}</div>
+                <div class="stat-label">Teste Efectuate</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="dash-stat-card math">
+                <div class="stat-value text-navy">{{ user.score_math|floatformat:1 }}%</div>
+                <div class="stat-label">Matematică</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="dash-stat-card info">
+                <div class="stat-value text-olive">{{ user.score_info|floatformat:1 }}%</div>
+                <div class="stat-label">Informatică</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="dash-stat-card phys">
+                <div class="stat-value" style="color:#6B4226;">{{ user.score_physics|floatformat:1 }}%</div>
+                <div class="stat-label">Fizică</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Radar Chart -->
+        <div class="col-lg-5">
+            <div class="gm-card p-4 h-100">
+                <div class="section-header mb-4">
+                    <h5><i class="bi bi-graph-up me-2 text-navy"></i>Performanța pe Materii</h5>
+                </div>
+                <div style="max-height: 320px; display:flex; align-items:center; justify-content:center;">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Attempts -->
+        <div class="col-lg-7">
+            <div class="gm-card p-4 h-100">
+                <div class="section-header mb-4">
+                    <h5><i class="bi bi-clock-history me-2 text-navy"></i>Activitate Recentă</h5>
+                </div>
+                {% if recent_attempts %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light small text-uppercase text-muted">
+                            <tr>
+                                <th>Test</th>
+                                <th class="text-center">Scor</th>
+                                <th class="text-center">Mate</th>
+                                <th class="text-center">Info</th>
+                                <th class="text-center">Fiz</th>
+                                <th>Data</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for attempt in recent_attempts %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'test_results' attempt.id %}" class="text-navy fw-500 text-decoration-none">
+                                    {{ attempt.test.title|truncatechars:30 }}
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge {% if attempt.score >= 70 %}bg-success{% elif attempt.score >= 50 %}bg-warning text-dark{% else %}bg-danger{% endif %}">
+                                    {{ attempt.score|floatformat:0 }}%
+                                </span>
+                            </td>
+                            <td class="text-center small text-muted">{{ attempt.score_math|floatformat:0 }}%</td>
+                            <td class="text-center small text-muted">{{ attempt.score_info|floatformat:0 }}%</td>
+                            <td class="text-center small text-muted">{{ attempt.score_physics|floatformat:0 }}%</td>
+                            <td class="small text-muted">{{ attempt.finished_at|date:"d.m.Y H:i" }}</td>
+                        </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5 text-muted">
+                    <i class="bi bi-clipboard2-x fs-2 mb-3 d-block opacity-25"></i>
+                    <p>Nu ai susținut niciun test încă.</p>
+                    <a href="{% url 'generate_test' %}" class="btn btn-olive btn-sm">Generează primul test</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="row g-3 mt-2">
+        <div class="col-md-4">
+            <a href="{% url 'subject_list' %}" class="gm-card gm-card-navy text-decoration-none d-flex align-items-center gap-3 p-3">
+                <i class="bi bi-journal-bookmark fs-2 text-navy"></i>
+                <div>
+                    <div class="fw-600 text-navy">Module de Studiu</div>
+                    <div class="small text-muted">Grile pe capitole</div>
+                </div>
+                <i class="bi bi-chevron-right ms-auto text-muted"></i>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{% url 'archive_list' %}" class="gm-card gm-card-olive text-decoration-none d-flex align-items-center gap-3 p-3">
+                <i class="bi bi-archive fs-2 text-olive"></i>
+                <div>
+                    <div class="fw-600 text-navy">Arhivă Subiecte</div>
+                    <div class="small text-muted">ATM, AFA, alte academii</div>
+                </div>
+                <i class="bi bi-chevron-right ms-auto text-muted"></i>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{% url 'resource_library' %}" class="gm-card gm-card-beige text-decoration-none d-flex align-items-center gap-3 p-3">
+                <i class="bi bi-folder2-open fs-2" style="color:#6B4226;"></i>
+                <div>
+                    <div class="fw-600 text-navy">Bibliotecă PDF</div>
+                    <div class="small text-muted">Programe & materiale</div>
+                </div>
+                <i class="bi bi-chevron-right ms-auto text-muted"></i>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const ctx = document.getElementById('radarChart').getContext('2d');
+new Chart(ctx, {
+    type: 'radar',
+    data: {
+        labels: {{ radar_data.labels|safe }},
+        datasets: [{
+            label: 'Performanța ta (%)',
+            data: {{ radar_data.scores|safe }},
+            backgroundColor: 'rgba(85, 107, 47, 0.2)',
+            borderColor: '#556B2F',
+            borderWidth: 2,
+            pointBackgroundColor: '#002366',
+            pointBorderColor: '#fff',
+            pointRadius: 5,
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            r: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { stepSize: 20, font: { size: 11 } },
+                grid: { color: 'rgba(0,0,0,0.08)' },
+                pointLabels: { font: { size: 13, weight: '600' }, color: '#002366' }
+            }
+        },
+        plugins: {
+            legend: { display: false }
+        }
+    }
+});
+</script>
+{% endblock %}

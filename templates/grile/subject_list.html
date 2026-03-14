@@ -1,0 +1,53 @@
+{% extends 'grile/base.html' %}
+{% block title %}Module de Studiu{% endblock %}
+
+{% block content %}
+<div style="background: var(--gm-navy-dk); color:#fff; padding: 3rem 0 2rem; border-bottom: 3px solid var(--gm-olive);">
+    <div class="container">
+        <h1><i class="bi bi-journal-bookmark me-3 text-olive"></i>Module de Studiu</h1>
+        <p class="opacity-75 mb-0">Selectează o materie și un capitol pentru a exersa</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    {% for subject in subjects %}
+    <div class="mb-5">
+        <div class="d-flex align-items-center gap-3 mb-3">
+            {% if subject.name == 'matematica' %}
+            <div style="width:48px;height:48px;border-radius:8px;background:var(--gm-navy);display:flex;align-items:center;justify-content:center;">
+                <i class="bi bi-calculator text-white fs-4"></i>
+            </div>
+            <h2 class="text-navy mb-0">{{ subject.get_name_display }}</h2>
+            {% elif subject.name == 'informatica' %}
+            <div style="width:48px;height:48px;border-radius:8px;background:var(--gm-olive);display:flex;align-items:center;justify-content:center;">
+                <i class="bi bi-cpu text-white fs-4"></i>
+            </div>
+            <h2 class="text-olive mb-0">{{ subject.get_name_display }}</h2>
+            {% else %}
+            <div style="width:48px;height:48px;border-radius:8px;background:#6B4226;display:flex;align-items:center;justify-content:center;">
+                <i class="bi bi-atom text-white fs-4"></i>
+            </div>
+            <h2 style="color:#6B4226;" class="mb-0">{{ subject.get_name_display }}</h2>
+            {% endif %}
+        </div>
+
+        <div class="row g-3">
+            {% for topic in subject.topics.all %}
+            <div class="col-6 col-md-4 col-lg-3">
+                <a href="{% url 'topic_questions' subject.name topic.id %}" class="gm-card d-block p-3 text-decoration-none">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-folder2 text-muted"></i>
+                        <span class="small fw-600 text-navy">{{ topic.name }}</span>
+                    </div>
+                    <div class="small text-muted mt-1">{{ topic.questions.count }} întrebări</div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12"><p class="text-muted small">Nu există capitole adăugate pentru {{ subject.get_name_display }}.</p></div>
+            {% endfor %}
+        </div>
+        {% if not forloop.last %}<hr class="my-4">{% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

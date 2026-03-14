@@ -1,0 +1,148 @@
+{% extends 'grile/base.html' %}
+{% block title %}Acasă{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<section class="gm-hero">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-7">
+                <p class="hero-eyebrow mb-3"><i class="bi bi-shield-fill-check me-2"></i>Platformă Oficială de Pregătire</p>
+                <h1 class="mb-3">Pregătire <span class="text-olive">Militară</span><br>pentru Admitere</h1>
+                <p class="hero-sub mb-4">Antrenează-te cu grile reale din sesiunile trecut. Matematică, Informatică, Fizică — tot ce ai nevoie pentru Academia Militară.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'register' %}" class="btn btn-olive btn-lg px-4">
+                        <i class="bi bi-person-plus me-2"></i>Începe Gratuit
+                    </a>
+                    <a href="{% url 'archive_list' %}" class="btn btn-outline-light btn-lg px-4">
+                        <i class="bi bi-archive me-2"></i>Arhivă Subiecte
+                    </a>
+                </div>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <div class="stat-pill"><i class="bi bi-question-circle me-1"></i>Grile cu LaTeX</div>
+                    <div class="stat-pill"><i class="bi bi-stopwatch me-1"></i>Timer 180 min</div>
+                    <div class="stat-pill"><i class="bi bi-graph-up me-1"></i>Radar Chart</div>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block text-center">
+                <div class="hero-emblem">
+                    <i class="bi bi-shield-fill-check" style="font-size: 10rem; color: rgba(85,107,47,0.4);"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SUBJECTS -->
+<section class="py-5">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <h2>Materii de Examen</h2>
+            <p class="text-muted">Subiecte structurate pe capitole, cu întrebări în format LaTeX</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="subject-module-card h-100">
+                    <div class="card-header-custom math-gradient text-center pb-3">
+                        <i class="bi bi-calculator" style="font-size: 3rem;"></i>
+                        <h3 class="mt-2 mb-0">Matematică</h3>
+                    </div>
+                    <div class="p-4">
+                        <ul class="list-unstyled small text-muted">
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-olive me-2"></i>Analiză Matematică</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-olive me-2"></i>Algebră Liniară</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-olive me-2"></i>Geometrie Analitică</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-olive me-2"></i>Probabilități & Statistică</li>
+                        </ul>
+                        <a href="{% url 'subject_list' %}" class="btn btn-navy w-100 mt-2">Studiază</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="subject-module-card h-100">
+                    <div class="card-header-custom info-gradient text-center pb-3">
+                        <i class="bi bi-cpu" style="font-size: 3rem;"></i>
+                        <h3 class="mt-2 mb-0">Informatică</h3>
+                    </div>
+                    <div class="p-4">
+                        <ul class="list-unstyled small text-muted">
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-olive me-2"></i>Algoritmi & Structuri Date</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-olive me-2"></i>Programare C/C++</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-olive me-2"></i>Baze de Date</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-olive me-2"></i>Rețele de Calculatoare</li>
+                        </ul>
+                        <a href="{% url 'subject_list' %}" class="btn btn-olive w-100 mt-2">Studiază</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="subject-module-card h-100">
+                    <div class="card-header-custom phys-gradient text-center pb-3">
+                        <i class="bi bi-atom" style="font-size: 3rem;"></i>
+                        <h3 class="mt-2 mb-0">Fizică</h3>
+                    </div>
+                    <div class="p-4">
+                        <ul class="list-unstyled small text-muted">
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-olive me-2"></i>Mecanică Clasică</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-olive me-2"></i>Termodinamică</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-olive me-2"></i>Electrostatică & Magnetism</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-olive me-2"></i>Optică & Fizică Modernă</li>
+                        </ul>
+                        <a href="{% url 'subject_list' %}" class="btn btn-outline-olive w-100 mt-2">Studiază</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="py-5" style="background: var(--gm-beige-lt);">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <h2>Cum Funcționează</h2>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div class="gm-card p-4 h-100">
+                    <div class="mb-3" style="font-size:2.5rem; color:var(--gm-navy)"><i class="bi bi-person-plus"></i></div>
+                    <h5 class="text-navy">1. Înregistrare</h5>
+                    <p class="small text-muted">Creează un cont gratuit și personalizează-ți profilul.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="gm-card p-4 h-100">
+                    <div class="mb-3" style="font-size:2.5rem; color:var(--gm-olive)"><i class="bi bi-journal-bookmark"></i></div>
+                    <h5 class="text-navy">2. Studiază</h5>
+                    <p class="small text-muted">Parcurge modulele pe capitole la ritmul tău.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="gm-card p-4 h-100">
+                    <div class="mb-3" style="font-size:2.5rem; color:#6B4226"><i class="bi bi-stopwatch"></i></div>
+                    <h5 class="text-navy">3. Simulează</h5>
+                    <p class="small text-muted">Rezolvă simulări cu timer de 180 minute.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="gm-card p-4 h-100">
+                    <div class="mb-3" style="font-size:2.5rem; color:var(--gm-navy)"><i class="bi bi-graph-up-arrow"></i></div>
+                    <h5 class="text-navy">4. Monitorizează</h5>
+                    <p class="small text-muted">Urmărește progresul pe Radar Chart în dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 text-center" style="background: var(--gm-navy-dk); color:#fff;">
+    <div class="container">
+        <h2 class="mb-3">Gata să începi pregătirea?</h2>
+        <p class="text-muted mb-4">Alătură-te miilor de candidați care se pregătesc pentru academiile militare.</p>
+        <a href="{% url 'register' %}" class="btn btn-olive btn-lg px-5">
+            <i class="bi bi-arrow-right-circle me-2"></i>Creează Cont Gratuit
+        </a>
+    </div>
+</section>
+{% endblock %}

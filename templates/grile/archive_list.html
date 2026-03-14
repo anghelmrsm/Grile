@@ -1,0 +1,47 @@
+{% extends 'grile/base.html' %}
+{% block title %}Arhivă Subiecte{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div style="background: var(--gm-navy-dk); color:#fff; padding: 3rem 0 2rem; border-bottom: 3px solid var(--gm-olive);">
+    <div class="container">
+        <h1><i class="bi bi-archive me-3 text-olive"></i>Arhivă Subiecte Reale</h1>
+        <p class="opacity-75 mb-0">Subiecte oficiale din sesiunile trecut cu cronometru live</p>
+    </div>
+</div>
+
+<div class="container py-4">
+    {% if exams %}
+    <div class="row g-4">
+        {% for exam in exams %}
+        <div class="col-md-6 col-lg-4">
+            <div class="gm-card gm-card-navy h-100 p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <span class="badge bg-navy">{{ exam.year }}</span>
+                    {% if exam.session %}<span class="badge bg-light text-dark">{{ exam.session }}</span>{% endif %}
+                </div>
+                <h5 class="text-navy mb-1">{{ exam.title }}</h5>
+                <p class="small text-muted mb-3">{{ exam.academy }}</p>
+                <div class="d-flex gap-3 small text-muted mb-4">
+                    <span><i class="bi bi-question-circle me-1"></i>{{ exam.questions.count }} întrebări</span>
+                    <span><i class="bi bi-clock me-1"></i>{{ exam.duration_minutes }} min</span>
+                </div>
+                <a href="{% url 'archive_exam_start' exam.id %}" class="btn btn-navy w-100">
+                    <i class="bi bi-play-circle me-2"></i>Rezolvă cu Timer
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-archive fs-1 opacity-25 d-block mb-3"></i>
+        <h5 class="text-muted">Nu există subiecte în arhivă momentan.</h5>
+        <p class="text-muted small">Administratorul poate adăuga subiecte din panoul Admin.</p>
+        <a href="{% url 'generate_test' %}" class="btn btn-olive">
+            <i class="bi bi-shuffle me-2"></i>Generează o simulare
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends 'grile/base.html' %}
+{% block title %}Rezultate Test{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Score Header -->
+    <div class="gm-card p-4 mb-4 text-center"
+         style="background: {% if attempt.score >= 70 %}linear-gradient(135deg,#001440,#002366){% elif attempt.score >= 50 %}linear-gradient(135deg,#3A2800,#5A4000){% else %}linear-gradient(135deg,#3A0000,#6A0000){% endif %}; color:#fff;">
+        <h1 class="display-4 fw-800 mb-0">{{ attempt.score|floatformat:1 }}%</h1>
+        <p class="opacity-75 mb-3">Scor Global</p>
+        <div class="d-flex justify-content-center gap-4">
+            <div>
+                <div class="fw-700 fs-5">{{ attempt.score_math|floatformat:1 }}%</div>
+                <div class="small opacity-75">Matematică</div>
+            </div>
+            <div style="border-left:1px solid rgba(255,255,255,0.2); padding-left:1.5rem;">
+                <div class="fw-700 fs-5">{{ attempt.score_info|floatformat:1 }}%</div>
+                <div class="small opacity-75">Informatică</div>
+            </div>
+            <div style="border-left:1px solid rgba(255,255,255,0.2); padding-left:1.5rem;">
+                <div class="fw-700 fs-5">{{ attempt.score_physics|floatformat:1 }}%</div>
+                <div class="small opacity-75">Fizică</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="gm-card p-4">
+                <h5 class="text-navy mb-3"><i class="bi bi-bar-chart me-2"></i>Sumar</h5>
+                {% with total=results|length %}
+                {% with correct_count=results|dictsort:"correct"|last %}
+                <div class="gm-progress mb-2">
+                    <div class="gm-progress-bar" style="width: {{ attempt.score }}%"></div>
+                </div>
+                <p class="small text-muted">
+                    Test finalizat la: <strong>{{ attempt.finished_at|date:"d.m.Y H:i" }}</strong>
+                </p>
+                {% endwith %}
+                {% endwith %}
+                <a href="{% url 'generate_test' %}" class="btn btn-olive btn-sm me-2">
+                    <i class="bi bi-shuffle me-1"></i>Test Nou
+                </a>
+                <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-speedometer2 me-1"></i>Dashboard
+                </a>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="gm-card p-4 h-100 d-flex align-items-center justify-content-center">
+                <canvas id="resultDonut" style="max-height:180px;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question-by-Question Review -->
+    <div class="section-header mb-4"><h4>Analiza Detaliată</h4></div>
+    {% for r in results %}
+    <div class="question-card mb-3 {% if r.correct %}result-correct{% elif not r.given %}result-skipped{% else %}result-incorrect{% endif %}">
+        <div class="d-flex gap-3 mb-2">
+            <span class="question-number" style="background:{% if r.correct %}var(--gm-success){% elif not r.given %}#9CA3AF{% else %}var(--gm-danger){% endif %}">
+                {{ forloop.counter }}
+            </span>
+            <div class="flex-grow-1">
+                <p class="mb-1 fw-500">{{ r.question.content }}</p>
+                <div class="d-flex gap-2 flex-wrap">
+                    {% if r.given %}
+                    <span class="badge {% if r.correct %}bg-success{% else %}bg-danger{% endif %}">
+                        Răspuns dat: {{ r.given }}
+                    </span>
+                    {% else %}
+                    <span class="badge bg-secondary">Neanswered</span>
+                    {% endif %}
+                    <span class="badge bg-olive text-white">Corect: {{ r.question.correct_answer }}</span>
+                    <span class="badge bg-light text-dark">{{ r.question.subject }}</span>
+                </div>
+            </div>
+        </div>
+        {% if r.question.explanation %}
+        <details class="ms-5 mt-2">
+            <summary class="small text-olive cursor-pointer"><i class="bi bi-lightbulb me-1"></i>Vezi explicația</summary>
+            <div class="alert alert-light mt-2 small mb-0">{{ r.question.explanation }}</div>
+        </details>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const correct   = {{ results|length }} > 0 ? {{ results|length }} : 1;
+const incorrect = 0; // computed server-side
+// Build basic donut from percentage
+const scoreVal = {{ attempt.score|floatformat:1 }};
+new Chart(document.getElementById('resultDonut'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Corecte', 'Greșite'],
+        datasets: [{
+            data: [scoreVal, 100 - scoreVal],
+            backgroundColor: ['#556B2F', '#E8E8E8'],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        cutout: '72%',
+        plugins: {
+            legend: { position: 'bottom' }
+        }
+    }
+});
+</script>
+{% endblock %}

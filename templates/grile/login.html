@@ -1,0 +1,33 @@
+{% extends 'grile/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}Autentificare{% endblock %}
+
+{% block content %}
+<div class="min-vh-100 d-flex align-items-center" style="background: linear-gradient(135deg, var(--gm-navy-dk) 0%, var(--gm-navy) 100%);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-sm-10 col-md-7 col-lg-5">
+                <div class="text-center mb-4">
+                    <i class="bi bi-shield-fill-check text-olive" style="font-size:3rem;"></i>
+                    <h2 class="text-white mt-2">GrileMilitare</h2>
+                    <p class="text-muted">Autentifică-te pentru a continua</p>
+                </div>
+                <div class="gm-card p-4 p-md-5">
+                    <h4 class="text-navy mb-4 text-center">Autentificare</h4>
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <button type="submit" class="btn btn-navy w-100 mt-2">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Autentifică-te
+                        </button>
+                    </form>
+                    <hr class="my-4">
+                    <p class="text-center text-muted small mb-0">
+                        Nu ai cont? <a href="{% url 'register' %}" class="text-olive fw-600">Înregistrează-te gratuit</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{
+    "python.defaultInterpreterPath": "c:\\Users\\ASUS\\OneDrive\\Desktop\\facultate\\Grile Unibuc\\.venv\\Scripts\\python.exe",
+    "python.analysis.venvPath": "c:\\Users\\ASUS\\OneDrive\\Desktop\\facultate\\Grile Unibuc",
+    "python.analysis.venv": ".venv",
+    "python.analysis.extraPaths": [
+        "c:\\Users\\ASUS\\OneDrive\\Desktop\\facultate\\Grile Unibuc\\.venv\\Lib\\site-packages",
+        "c:\\Users\\ASUS\\OneDrive\\Desktop\\facultate\\Grile Unibuc"
+    ]
+}

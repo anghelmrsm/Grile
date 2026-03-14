@@ -1,0 +1,182 @@
+{% extends 'grile/base.html' %}
+{% block title %}Ia Testul{% endblock %}
+
+{% block content %}
+<!-- Countdown Bar -->
+<div class="countdown-bar" id="countdownBar">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3">
+            <i class="bi bi-stopwatch fs-5"></i>
+            <span class="small opacity-75">{{ test.title }}</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-hourglass-split"></i>
+            <span class="countdown-display" id="timerDisplay">180:00</span>
+        </div>
+        <div>
+            <span class="badge bg-olive" id="answeredCount">0 / {{ test.total_questions }}</span>
+            <span class="small ms-1 opacity-75">răspunse</span>
+        </div>
+    </div>
+</div>
+
+<div class="container py-4">
+    <form id="testForm" method="post" action="{% url 'test_take' test.id %}">
+        {% csrf_token %}
+        <input type="hidden" id="formTimedOut" name="timed_out" value="0">
+
+        <!-- MATEMATICĂ -->
+        {% if math_qs %}
+        <div class="section-header mt-4 mb-4">
+            <h3><i class="bi bi-calculator me-2 text-navy"></i>Matematică</h3>
+            <small class="text-muted">{{ math_qs|length }} întrebări</small>
+        </div>
+        {% for q in math_qs %}
+        <div class="question-card" id="qcard_{{ q.id }}">
+            <div class="d-flex gap-3 mb-3">
+                <span class="question-number">{{ forloop.counter }}</span>
+                <div class="question-content flex-grow-1">
+                    <p class="mb-0 fw-500">{{ q.content }}</p>
+                    {% if q.topic %}<span class="badge diff-{{ q.difficulty }} small">{{ q.topic.name }} · {{ q.get_difficulty_display }}</span>{% endif %}
+                </div>
+            </div>
+            <div class="options-group ps-5">
+                {% for opt in q.get_options_list %}
+                <label class="option-label" for="opt_{{ q.id }}_{{ forloop.counter }}">
+                    <input type="radio" name="question_{{ q.id }}" id="opt_{{ q.id }}_{{ forloop.counter }}"
+                           value="{{ forloop.counter|slice:'0' }}{% if forloop.counter == 1 %}A{% elif forloop.counter == 2 %}B{% elif forloop.counter == 3 %}C{% else %}D{% endif %}"
+                           class="d-none answer-radio" data-qid="{{ q.id }}" onchange="updateAnswered()">
+                    <span class="option-letter">{% if forloop.counter == 1 %}A{% elif forloop.counter == 2 %}B{% elif forloop.counter == 3 %}C{% else %}D{% endif %}</span>
+                    <span>{{ opt }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <!-- INFORMATICĂ -->
+        {% if info_qs %}
+        <div class="section-header mt-5 mb-4">
+            <h3><i class="bi bi-cpu me-2 text-olive"></i>Informatică</h3>
+            <small class="text-muted">{{ info_qs|length }} întrebări</small>
+        </div>
+        {% for q in info_qs %}
+        <div class="question-card" id="qcard_{{ q.id }}">
+            <div class="d-flex gap-3 mb-3">
+                <span class="question-number" style="background:var(--gm-olive)">{{ forloop.counter }}</span>
+                <div class="question-content flex-grow-1">
+                    <p class="mb-0 fw-500">{{ q.content }}</p>
+                    {% if q.topic %}<span class="badge diff-{{ q.difficulty }} small">{{ q.topic.name }} · {{ q.get_difficulty_display }}</span>{% endif %}
+                </div>
+            </div>
+            <div class="options-group ps-5">
+                {% for opt in q.get_options_list %}
+                <label class="option-label" for="opt_{{ q.id }}_{{ forloop.counter }}">
+                    <input type="radio" name="question_{{ q.id }}" id="opt_{{ q.id }}_{{ forloop.counter }}"
+                           value="{% if forloop.counter == 1 %}A{% elif forloop.counter == 2 %}B{% elif forloop.counter == 3 %}C{% else %}D{% endif %}"
+                           class="d-none answer-radio" data-qid="{{ q.id }}" onchange="updateAnswered()">
+                    <span class="option-letter">{% if forloop.counter == 1 %}A{% elif forloop.counter == 2 %}B{% elif forloop.counter == 3 %}C{% else %}D{% endif %}</span>
+                    <span>{{ opt }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <!-- FIZICĂ -->
+        {% if phys_qs %}
+        <div class="section-header mt-5 mb-4">
+            <h3><i class="bi bi-atom me-2" style="color:#6B4226;"></i>Fizică</h3>
+            <small class="text-muted">{{ phys_qs|length }} întrebări</small>
+        </div>
+        {% for q in phys_qs %}
+        <div class="question-card" id="qcard_{{ q.id }}">
+            <div class="d-flex gap-3 mb-3">
+                <span class="question-number" style="background:#6B4226">{{ forloop.counter }}</span>
+                <div class="question-content flex-grow-1">
+                    <p class="mb-0 fw-500">{{ q.content }}</p>
+                    {% if q.topic %}<span class="badge diff-{{ q.difficulty }} small">{{ q.topic.name }} · {{ q.get_difficulty_display }}</span>{% endif %}
+                </div>
+            </div>
+            <div class="options-group ps-5">
+                {% for opt in q.get_options_list %}
+                <label class="option-label" for="opt_{{ q.id }}_{{ forloop.counter }}">
+                    <input type="radio" name="question_{{ q.id }}" id="opt_{{ q.id }}_{{ forloop.counter }}"
+                           value="{% if forloop.counter == 1 %}A{% elif forloop.counter == 2 %}B{% elif forloop.counter == 3 %}C{% else %}D{% endif %}"
+                           class="d-none answer-radio" data-qid="{{ q.id }}" onchange="updateAnswered()">
+                    <span class="option-letter">{% if forloop.counter == 1 %}A{% elif forloop.counter == 2 %}B{% elif forloop.counter == 3 %}C{% else %}D{% endif %}</span>
+                    <span>{{ opt }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <!-- Submit -->
+        <div class="d-flex justify-content-between align-items-center py-4 border-top mt-4">
+            <span class="text-muted small"><i class="bi bi-info-circle me-1"></i>Răspunsurile sunt salvate la trimitere.</span>
+            <button type="submit" class="btn btn-navy btn-lg px-5" onclick="return confirm('Ești sigur că vrei să predai testul?')">
+                <i class="bi bi-send-check me-2"></i>Predă Testul
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// ── COUNTDOWN TIMER ──────────────────────────────
+const TOTAL_SECONDS = {{ duration_seconds }};
+let remaining = TOTAL_SECONDS;
+const display  = document.getElementById('timerDisplay');
+const bar      = document.getElementById('countdownBar');
+
+function formatTime(s) {
+    const m = Math.floor(s / 60);
+    const sec = s % 60;
+    return String(m).padStart(3,'0') + ':' + String(sec).padStart(2,'0');
+}
+
+function tick() {
+    if (remaining <= 0) {
+        display.textContent = '000:00';
+        document.getElementById('formTimedOut').value = '1';
+        document.getElementById('testForm').submit();
+        return;
+    }
+    display.textContent = formatTime(remaining);
+    if (remaining <= 600)      { display.className = 'countdown-display danger'; bar.style.background = '#4A0000'; }
+    else if (remaining <= 1800){ display.className = 'countdown-display warning'; }
+    remaining--;
+}
+
+tick();
+const timerInterval = setInterval(tick, 1000);
+
+// ── ANSWERED COUNTER ─────────────────────────────
+function updateAnswered() {
+    const total   = document.querySelectorAll('.question-card').length;
+    const answered = new Set(
+        [...document.querySelectorAll('.answer-radio:checked')].map(r => r.dataset.qid)
+    ).size;
+    document.getElementById('answeredCount').textContent = answered + ' / ' + total;
+}
+
+// ── WARN BEFORE LEAVE ────────────────────────────
+window.onbeforeunload = function(e) {
+    if (remaining > 0) {
+        e.preventDefault();
+        return '';
+    }
+};
+
+// Don't warn on form submit
+document.getElementById('testForm').addEventListener('submit', function() {
+    window.onbeforeunload = null;
+    clearInterval(timerInterval);
+});
+</script>
+{% endblock %}
